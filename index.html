@@ -1035,14 +1035,14 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION: የGoogle Apps Script Web App ሊንክህን እዚህ ቀይረህ አስገባ!
+    // 1. CONFIGURATION
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exec';
     const EVENT_DATE_ISO = '2026-12-27T06:00:00+03:00'; // እሑድ ታኅሣሥ 18 ጠዋት 12:00 ሰዓት
 
     let currentUser = null;
     let latestStats = null;
-    const isDemoMode = (!API_URL || API_URL === 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exec);
+    const isDemoMode = (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL');
 
     if (isDemoMode) {
       document.getElementById('demoBanner').classList.remove('hidden');
@@ -1150,6 +1150,7 @@
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
@@ -1181,7 +1182,7 @@
       btn.disabled = true;
       btn.textContent = 'እየተፈለገ ነው...';
       try {
-        const res = await fetch(`${API_URL}?action=lookup&phone=${encodeURIComponent(phone)}`);
+        const res = await fetch(`${API_URL}?action=lookup&phone=${encodeURIComponent(phone)}`, { redirect: 'follow' });
         const data = await res.json();
         if (!data.ok) showErr('lookupErr', data.message || 'አልተገኘም።');
         else openPortal({ ...data, duplicate: false });
@@ -1494,7 +1495,7 @@
       btn.disabled = true;
       btn.textContent = 'እየተከፈተ ነው...';
       try {
-        const res = await fetch(`${API_URL}?action=stats&pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(`${API_URL}?action=stats&pin=${encodeURIComponent(pin)}`, { redirect: 'follow' });
         const data = await res.json();
         if (!data.ok) showErr('adminErr', data.message || 'የተሳሳተ PIN ነው።');
         else {
