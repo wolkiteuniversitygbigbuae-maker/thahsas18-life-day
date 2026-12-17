@@ -13,7 +13,6 @@
       --paper: #F4EFE6;
       --sheet: #FCF9F2;
       --vellum: #F2E6D0;
-      --vellum-edge: #E5D4B3;
       --ink: #1E1712;
       --ink-muted: #5A4B3C;
       --crimson: #7D1B1B;
@@ -42,7 +41,7 @@
       padding: 18px 14px 0;
     }
 
-    /* Quiet Editorial Masthead (Book Cover Feel) */
+    /* Book-Style Masthead */
     .masthead {
       text-align: center;
       padding: 18px 10px 16px;
@@ -62,7 +61,6 @@
       font-family: var(--font-book);
       font-size: 12.5px;
       color: var(--crimson);
-      letter-spacing: 0.2px;
       margin-bottom: 8px;
     }
     .masthead .cross-mark {
@@ -81,7 +79,7 @@
       font-size: 29px;
       font-weight: 400;
       color: var(--ink);
-      margin: 4px 0 4px;
+      margin: 4px 0;
       line-height: 1.25;
     }
     .masthead .meta-line {
@@ -94,7 +92,7 @@
       font-weight: 600;
     }
 
-    /* Subtle Text Navigation Tabs */
+    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
       border-bottom: 1px solid var(--rule-dark);
@@ -119,7 +117,7 @@
       border-bottom-color: var(--crimson);
     }
 
-    /* Clean Paper Card */
+    /* Paper Card */
     .sheet {
       background: var(--sheet);
       border: 1px solid var(--rule);
@@ -221,7 +219,7 @@
     .hidden { display: none !important; }
 
     /* =====================================================
-       PORTAL: ICON & CHURCH BLESSING (NO AI MOTIVATION)
+       PORTAL: ICON & CHURCH BLESSING
        ===================================================== */
     .blessing-box {
       background: var(--sheet);
@@ -232,8 +230,8 @@
       margin-bottom: 18px;
     }
     .icon-mount {
-      width: 184px;
-      margin: 0 auto 14px;
+      width: 210px;
+      margin: 0 auto 10px;
       padding: 6px;
       background: #EFE4CE;
       border: 1px solid var(--ochre);
@@ -242,9 +240,14 @@
     .icon-mount img {
       width: 100%;
       height: auto;
-      max-height: 235px;
-      object-fit: cover;
       display: block;
+    }
+    .icon-caption {
+      text-align: center;
+      font-family: var(--font-book);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
     }
     .icon-fallback {
       height: 190px;
@@ -293,7 +296,7 @@
     .blessing-text p { margin-bottom: 10px; }
     .blessing-text p:last-child { margin-bottom: 0; }
 
-    /* Clean Printed Pass Slip */
+    /* Printed Pass Slip */
     .pass-slip {
       background: var(--sheet);
       border: 1px solid var(--rule-dark);
@@ -344,7 +347,7 @@
     .pass-table tr:last-child td { border-bottom: none; }
 
     /* =====================================================
-       AUTHENTIC BRANNA (ብራና) MANUSCRIPT FOLIO
+       ETHIOPIAN BRANNA (ብራና) MANUSCRIPT FOLIO
        ===================================================== */
     .branna {
       background-color: var(--vellum);
@@ -398,7 +401,6 @@
       margin-top: 2px;
     }
 
-    /* Manuscript Chapter Switcher */
     .folio-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -423,7 +425,6 @@
       color: #FBF4E4;
     }
 
-    /* Manuscript Body Text */
     .folio-page {
       font-family: var(--font-book);
       font-size: 15.2px;
@@ -438,13 +439,8 @@
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(125, 27, 27, 0.3);
     }
-    .rubric {
-      color: var(--crimson);
-    }
-    .folio-para {
-      margin-bottom: 12px;
-      text-align: left;
-    }
+    .rubric { color: var(--crimson); }
+    .folio-para { margin-bottom: 12px; }
     .folio-quote {
       margin: 14px 0;
       padding: 10px 12px;
@@ -468,8 +464,12 @@
       padding-top: 8px;
       border-top: 1px dotted var(--rule-dark);
     }
+    .source-foot a {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
 
-    /* Quiet Personal Checklist */
+    /* Personal Checklist */
     .prep-list {
       margin-top: 14px;
       padding-top: 12px;
@@ -565,7 +565,6 @@
     }
     .est-box strong { color: #E8C778; font-size: 17px; }
 
-    /* Print / Save as PDF: Shows all 3 Branna chapters cleanly */
     @media print {
       body { background: #fff; padding: 0; }
       .masthead, .nav-tabs, #formView, #adminView, .blessing-box, .pass-slip, .folio-tabs, .folio-actions, .prep-list, .footer, .switch-user {
@@ -656,7 +655,7 @@
             </div>
           </div>
 
-          <button type="submit" id="submitBtn" class="btn-main">ተመዝገብና የቅዱስ ቁርባን መመሪያውን ክፈት</button>
+          <button type="submit" id="submitBtn" class="btn-main">ተመዝገብና የቅዱስ ቊርባን መመሪያውን ክፈት</button>
         </form>
       </div>
 
@@ -664,7 +663,7 @@
       <div class="sheet hidden" id="returnPanel">
         <div id="lookupErr" class="err-msg"></div>
         <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:14px;">
-          ቀድመው የተመዘገቡበትን ስልክ ቁጥር በማስገባት መለያዎንና የብራናውን የቅዱስ ቁርባን መመሪያ እንደገና መክፈት ይችላሉ።
+          ቀድመው የተመዘገቡበትን ስልክ ቁጥር በማስገባት መለያዎንና የብራናውን የቅዱስ ቊርባን መመሪያ እንደገና መክፈት ይችላሉ።
         </p>
         <form id="lookupForm">
           <div class="field">
@@ -681,12 +680,14 @@
          ===================================== -->
     <div id="portalView" class="hidden">
 
-      <!-- 1. Icon & Grounded Orthodox Blessing -->
+      <!-- 1. Traditional Ethiopian Crucifixion Manuscript Icon & Blessing -->
       <section class="blessing-box">
         <div class="icon-mount">
-          <!-- ትክክለኛ የኢትዮጵያ ኦርቶዶክስ ሥዕለ አድኅኖ (icon.jpg) በGitHub repo ውስጥ ሲጫን እዚህ ይታያል -->
-          <img id="sacredIconImg" src="icon.jpg" alt="ሥዕለ አድኅኖ"
-               onerror="this.style.display='none'; document.getElementById('iconFallback').style.display='flex';">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Crucifixion._From_an_Ethiopian_prayer_book_(CBL_W_942,_f.2r).jpg?width=600"
+            alt="ሥዕለ ስቅለት — ጥንታዊ የኢትዮጵያ የብራና መጽሐፍ"
+            loading="lazy"
+            onerror="this.style.display='none'; document.getElementById('iconFallback').style.display='flex';">
           <div id="iconFallback" class="icon-fallback" style="display:none;">
             <svg width="64" height="82" viewBox="0 0 64 82" fill="none">
               <path d="M32 6V76M10 30H54" stroke="#E8D5A8" stroke-width="3" stroke-linecap="square"/>
@@ -696,6 +697,7 @@
             <span>ኢየሱስ ክርስቶስ ቤዛ ዓለም</span>
           </div>
         </div>
+        <div class="icon-caption">ሥዕለ ስቅለት — ጥንታዊ የኢትዮጵያ የብራና ጸሎት መጽሐፍ (፲፯ኛው መ/ክ/ዘ)</div>
 
         <div class="scripture-lead">
           «ሥጋዬን የሚበላ ደሜንም የሚጠጣ የዘላለም ሕይወት አለው፤ እኔም በመጨረሻው ቀን አስነሣዋለሁ።»
@@ -705,7 +707,7 @@
         <div class="blessing-text" id="blessingText"></div>
       </section>
 
-      <!-- 2. Clean Registration Slip -->
+      <!-- 2. Printed Registration Slip -->
       <section class="pass-slip">
         <div id="dupNote" class="dup-note hidden">ቀድመው ተመዝግበዋል፤ የመጀመሪያ መለያ ቁጥርዎ ከዚህ በታች ይታያል።</div>
         <div class="pass-top">
@@ -721,11 +723,10 @@
         <button type="button" class="btn-quiet" onclick="downloadPassPNG()">የምዝገባ መለያውን በምስል አውርድ</button>
       </section>
 
-      <!-- 3. Authentic Ethiopian Branna (ብራና) Manuscript -->
+      <!-- 3. Authentic Ethiopian Branna (ብራና) Manuscript — Sourced from eotcmk.org -->
       <section class="branna">
         <div class="branna-folio">
           <div class="branna-inner">
-            <!-- Traditional Ethiopian Manuscript Border Ornament -->
             <svg class="hareg-rule" viewBox="0 0 360 16" preserveAspectRatio="none">
               <line x1="0" y1="1.5" x2="360" y2="1.5" stroke="#7D1B1B" stroke-width="1.5"/>
               <line x1="0" y1="14.5" x2="360" y2="14.5" stroke="#7D1B1B" stroke-width="1.5"/>
@@ -738,30 +739,33 @@
 
             <div class="branna-head">
               <div class="bism">በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ</div>
-              <h2>ሥርዓተ ቅዱስ ቁርባን</h2>
-              <div class="sub">ቅድመ ቁርባን • ጊዜ ቁርባን • ድኅረ ቁርባን</div>
+              <h2>በእንተ ቅዱስ ቊርባን</h2>
+              <div class="sub">ቅድመ ቊርባን • ጊዜ ቊርባን • ድኅረ ቊርባን</div>
             </div>
 
             <div class="folio-tabs">
-              <button type="button" class="f-tab active" onclick="openFolio('pre', this)">፩. ቅድመ ቁርባን</button>
-              <button type="button" class="f-tab" onclick="openFolio('during', this)">፪. ጊዜ ቁርባን</button>
-              <button type="button" class="f-tab" onclick="openFolio('post', this)">፫. ድኅረ ቁርባን</button>
+              <button type="button" class="f-tab active" onclick="openFolio('pre', this)">፩. ቅድመ ቊርባን</button>
+              <button type="button" class="f-tab" onclick="openFolio('during', this)">፪. ጊዜ ቊርባን</button>
+              <button type="button" class="f-tab" onclick="openFolio('post', this)">፫. ድኅረ ቊርባን</button>
             </div>
 
             <!-- CHAPTER 1: PRE-COMMUNION -->
             <article id="folio-pre" class="folio-page">
-              <h3>፩. ቅድመ ቁርባን (ዝግጅት)</h3>
+              <h3>፩. ቅድመ ቊርባን — ለቅዱስ ቊርባን የምናደርገው ዝግጅት</h3>
               <div class="folio-para">
-                <span class="rubric">ንስሐና ራስን መመርመር፦</span> ሐዋርያው ቅዱስ ጳውሎስ «ሰው ግን ራሱን ይፈትን፥ እንዲሁም ከእንጀራው ይብላ ከጽዋውም ይጠጣ» (<span class="rubric">፩ኛ ቆሮ. ፲፩፥፳፰</span>) እንዳለው፣ ወደ ቅዱስ ቁርባን የሚቀርብ ምእመን በንስሐ አባቱ ፊት ተናዝዞ፣ የተሰጠውን ቀኖና ፈጽሞና ጸሎተ ፍትሐት ተቀብሎ መዘጋጀት ይገባዋል።
+                ቅዱስ ቊርባን የሕያው አምላክ የጌታችን የኢየሱስ ክርስቶስ አማናዊ ቅዱስ ሥጋና ክቡር ደም ነውና ለዚህ ታላቅ ምሥጢር የነፍስና የሥጋ ዝግጅት ያስፈልጋል።
               </div>
               <div class="folio-para">
-                <span class="rubric">ዕርቅና ይቅርታ፦</span> ጌታችን «መባህን በመሠዊያው ላይ ብታቀርብ፥ በዚያም ወንድምህ አንዳች በአንተ ላይ እንዳለው ብታስብ፥ አስቀድመህ ሂድና ከወንድምህ ጋር ታረቅ» (<span class="rubric">ማቴ. ፭፥፳፫–፳፬</span>) ብሎ አዟል። በልብ ውስጥ ቂምና ቅሬታ ሳይዙ በይቅርታ መታረቅ የቅድመ ቁርባን ዋና መሠረት ነው።
+                <span class="rubric">ንስሓና ራስን መመርመር፦</span> በመጀመሪያ በንስሓ ኃጢአታችንን ማንጻት ይገባል። ሐዋርያው ቅዱስ ጳውሎስ «ሰው ግን ራሱን ይፈትን፥ እንዲሁም ከእንጀራው ይብላ ከጽዋውም ይጠጣ» (<span class="rubric">፩ኛ ቆሮ. ፲፩፥፳፰</span>) እንዳለው፣ በንስሓ አባት ፊት ተናዝዞ የተሰጠውን ቀኖና ፈጽሞና ጸሎተ ፍትሐት ተቀብሎ መቅረብ ይገባል።
               </div>
               <div class="folio-para">
-                <span class="rubric">የ፲፰ ሰዓት ጾምና የሥጋ ንጽሕና፦</span> በቤተ ክርስቲያናችን ቀኖና መሠረት ቅዱስ ቁርባንን የሚቀበል ምእመን ከዋዜማው ጀምሮ ለ፲፰ ሰዓት ከምግብና ከውኃ በመታቀብ ይጾማል፤ የጤና እክል ካለ በንስሐ አባት ፈቃድና መመሪያ ይፈጸማል። ከዋዜማው ቅዳሜ ጀምሮ ገላን ታጥቦ ንጹሕና ለቤተ እግዚአብሔር የሚገባ ጨዋ ልብስ ማዘጋጀት፤ እሑድ ጠዋት ውኃ ወደ ጉሮሮ እንዳይገባ አፍን በውኃ ከመጉመጥመጥ መቆጠብ ይገባል።
+                <span class="rubric">ዕርቅና ይቅርታ፦</span> ጌታችን «መባህን በመሠዊያው ላይ ብታቀርብ፥ በዚያም ወንድምህ አንዳች በአንተ ላይ እንዳለው ብታስብ፥ አስቀድመህ ሂድና ከወንድምህ ጋር ታረቅ» (<span class="rubric">ማቴ. ፭፥፳፫–፳፬</span>) እንዳለው፣ ቂምና ቅሬታ ሳይዙ በይቅርታ ታርቆ መቅረብ።
               </div>
               <div class="folio-para">
-                <span class="rubric">የዋዜማው ጸጥታ፦</span> ቅዳሜ ምሽት ከከንቱ ወሬና ከመዘናጋት ርቆ በጸሎትና በተመስጦ ማደር።
+                <span class="rubric">የ፲፰ ሰዓት ጾም፦</span> ቅዱስ ሥጋውንና ክቡር ደሙን ለመቀበል በቅድሚያ <span class="rubric">፲፰ ሰዓት</span> ከምግብና ከውኃ መጾም ግዴታ ነው፤ የጤና እክል ያለበት ምእመን ግን በንስሓ አባቱ ፈቃድና መመሪያ ይፈጽማል።
+              </div>
+              <div class="folio-para">
+                <span class="rubric">የሥጋ ንጽሕናና ቀኖናዊ ጥንቃቄ፦</span> ከዋዜማው ቅዳሜ ገላን ታጥቦ ንጹሕና ለቤተ እግዚአብሔር የሚገባ ጨዋ ልብስ ማዘጋጀት፤ ቅዳሜ ምሽት በጸሎትና በጸጥታ ማደር። ለወንዶች ሕልመ ሌሊት (ዝንየት)፣ ለሴቶች ደግሞ የወር አበባ ወይም በማንኛውም ምክንያት ደም ሲፈስ ወደ ቅዱስ ቊርባን አይቀረብም። እሑድ ጠዋት ውኃ ወደ ጉሮሮ እንዳይገባ አፍን በውኃ ከመጉመጥመጥ መጠንቀቅ ይገባል።
               </div>
 
               <div class="prep-list">
@@ -769,24 +773,26 @@
                   <span>የግል የዝግጅት ማስታወሻ</span>
                   <span id="prepCount">0 ከ 5</span>
                 </div>
-                <label class="prep-item"><input type="checkbox" data-k="p1"><span>ከንስሐ አባቴ ጋር ተገናኝቼ ቀኖናዬን ፈጽሜያለሁ</span></label>
+                <label class="prep-item"><input type="checkbox" data-k="p1"><span>ከንስሓ አባቴ ጋር ተገናኝቼ ቀኖናዬን ፈጽሜያለሁ</span></label>
                 <label class="prep-item"><input type="checkbox" data-k="p2"><span>በልቤ ቅሬታ የያዝኩበትን ሰው ይቅር ብዬ ታርቄያለሁ</span></label>
                 <label class="prep-item"><input type="checkbox" data-k="p3"><span>ቅዳሜ ገላዬን ታጥቤ ንጹሕና ጨዋ ልብሴን አዘጋጅቻለሁ</span></label>
                 <label class="prep-item"><input type="checkbox" data-k="p4"><span>የዋዜማውን የ፲፰ ሰዓት ጾም በሥርዓቱ ጀምሬያለሁ</span></label>
                 <label class="prep-item"><input type="checkbox" data-k="p5"><span>ቅዳሜ ምሽት በጸሎትና በጸጥታ ተዘጋጅቻለሁ</span></label>
               </div>
 
-              <div class="source-foot">ምንጭ፦ ፍትሐ ነገሥት አንቀጽ ፲፫፤ ወንጌለ ማቴዎስ፤ ፩ኛ ቆሮንቶስ።</div>
+              <div class="source-foot">
+                ምንጭ፦ የማኅበረ ቅዱሳን ድረ-ገጽ (<a href="https://eotcmk.org" target="_blank" rel="noopener">eotcmk.org</a> — የሕይወት ኅብስት፣ የምእመናን ድርሻ በቤተ ክርስቲያን)፤ ፍትሐ ነገሥት አንቀጽ ፲፫።
+              </div>
             </article>
 
             <!-- CHAPTER 2: DURING COMMUNION -->
             <article id="folio-during" class="folio-page hidden">
-              <h3>፪. ጊዜ ቁርባን (በሥርዓተ ቅዳሴ)</h3>
+              <h3>፪. ጊዜ ቊርባን — በሥርዓተ ቅዳሴ ሰዓት</h3>
               <div class="folio-para">
-                <span class="rubric">ቀድሞ መገኘት፦</span> ሥርዓተ ቅዳሴው ሳይጀምር ቀድሞ ቤተ ክርስቲያን መገኘትና ከኪዳንና ከመጀመሪያው ጸሎት ጀምሮ እስከ ፍጻሜው ድረስ በተመስጦ መሳተፍ ይገባል።
+                <span class="rubric">ቀድሞ መገኘትና በተመስጦ ማስቀደስ፦</span> ሥርዓተ ቅዳሴው ሳይጀምር ቀድሞ ቤተ ክርስቲያን ተገኝቶ፣ ከመጀመሪያው ጸሎትና ንባብ ጀምሮ ሕሊናን ሰብስቦ በፍርሃተ እግዚአብሔር ማስቀደስ ይገባል።
               </div>
               <div class="folio-para">
-                <span class="rubric">በፍርሃትና በረዓድ መቅረብ፦</span> ካህኑ <span class="rubric">«ቅድሳት ለቅዱሳን»</span> ባለ ጊዜ፣ ጫማን አውልቆ፣ ዓይንን ዝቅ አድርጎና እጆችን በትሕትና አጣምሮ ያለ መጋፋት መቅረብ። ቅዱስ ሥጋውንና ክቡር ደሙን በተቀበሉ ጊዜም በአፍ ውስጥ ቅንጣት እንዳይቀር በጥንቃቄ ተመግቦ ማየ ቁርባን (ጠበል) መጠጣት።
+                <span class="rubric">በፍርሃትና በትሕትና መቅረብ፦</span> ካህኑ <span class="rubric">«ቅድሳት ለቅዱሳን»</span> ባለ ጊዜ፣ በእምነትና በረዓድ፣ ዓይንን ዝቅ አድርጎና እጆችን በትሕትና አጣምሮ ያለ መጋፋት መቅረብ። ቅዱስ ሥጋውንና ክቡር ደሙን በተቀበሉ ጊዜም በአፍ ውስጥ ቅንጣት እንዳይቀር በጥንቃቄ ተመግቦ የተሰጠውን ማየ ቊርባን (ጠበል) መጠጣት።
               </div>
 
               <div class="folio-quote">
@@ -802,12 +808,14 @@
                 <span class="src">— ቅዱስ ዮሐንስ አፈወርቅ</span>
               </div>
 
-              <div class="source-foot">ምንጭ፦ መጽሐፈ ቅዳሴ፤ ፍትሐ ነገሥት አንቀጽ ፲፫፤ ድርሳነ ቅዱስ ዮሐንስ አፈወርቅ።</div>
+              <div class="source-foot">
+                ምንጭ፦ መጽሐፈ ቅዳሴ፤ የማኅበረ ቅዱሳን ድረ-ገጽ (<a href="https://eotcmk.org" target="_blank" rel="noopener">eotcmk.org</a>)፤ ፍትሐ ነገሥት አንቀጽ ፲፫።
+              </div>
             </article>
 
             <!-- CHAPTER 3: POST-COMMUNION -->
             <article id="folio-post" class="folio-page hidden">
-              <h3>፫. ድኅረ ቁርባን (ጥንቃቄና ቀጣይ ሕይወት)</h3>
+              <h3>፫. ድኅረ ቊርባን — የዕለቱ ጥንቃቄና ቀጣይ ሕይወት</h3>
               <div class="folio-para">
                 <span class="rubric">ጸሎተ አኰቴት (ምስጋና)፦</span> ቅዱስ ሥጋውንና ክቡር ደሙን ከተቀበሉ በኋላ ጸሎተ ቡራኬ ሳይፈጸም ቸኩሎ አለመውጣት፤ ጌታን በልብ ውስጥ ተቀብሎ በጸጥታና በምስጋና መቆየት።
               </div>
@@ -818,10 +826,12 @@
                 <span class="rubric">በጸጋው መጽናት፦</span> ሐዋርያው «ሥጋችሁ ከእግዚአብሔር የተቀበላችሁት በእናንተ የሚኖረው የመንፈስ ቅዱስ ቤተ መቅደስ እንደ ሆነ አታውቁምን?» (<span class="rubric">፩ኛ ቆሮ. ፮፥፲፱</span>) እንዳለው፣ ከዕለቱም በኋላ ሕዋሳትን በንጽሕና መጠበቅ፣ የዕለት ጸሎትንና የግቢ ጉባኤውን ኅብረት አለማቋረጥ ይገባል።
               </div>
               <div class="folio-para">
-                <span class="rubric">በድካም ጊዜ መመለስ፦</span> በሰብአዊ ድካም ፈተና ቢያጋጥም እንኳ በተስፋ መቁረጥ ከቤተ ክርስቲያን ሳይርቁ፣ «ጻድቅ ሰባት ጊዜ ይወድቃል ይነሣልም» (<span class="rubric">ምሳ. ፳፬፥፲፮</span>) እንደተባለው ወዲያውኑ ወደ ንስሐ አባት ቀርቦ በንስሐ መመለስ።
+                <span class="rubric">በድካም ጊዜ መመለስ፦</span> በሰብአዊ ድካም ፈተና ቢያጋጥም እንኳ በተስፋ መቁረጥ ከቤተ ክርስቲያን ሳይርቁ፣ «ጻድቅ ሰባት ጊዜ ይወድቃል ይነሣልም» (<span class="rubric">ምሳ. ፳፬፥፲፮</span>) እንደተባለው ወዲያውኑ ወደ ንስሓ አባት ቀርቦ በንስሓ መመለስ።
               </div>
 
-              <div class="source-foot">ምንጭ፦ ፍትሐ ነገሥት አንቀጽ ፲፫፤ ፩ኛ ቆሮንቶስ ፮፥፲፱፤ መጽሐፈ ምሳሌ ፳፬፥፲፮።</div>
+              <div class="source-foot">
+                ምንጭ፦ የማኅበረ ቅዱሳን ድረ-ገጽ (<a href="https://eotcmk.org" target="_blank" rel="noopener">eotcmk.org</a> — የሕይወት ኅብስት)፤ ፍትሐ ነገሥት አንቀጽ ፲፫፤ ፩ኛ ቆሮንቶስ ፮፥፲፱።
+              </div>
             </article>
 
             <!-- Downloads -->
@@ -923,7 +933,6 @@
     let currentUser = null;
     let latestStats = null;
 
-    // Quiet single-line remaining days indicator
     (function showDaysLeft() {
       const diffDays = Math.ceil((new Date(EVENT_DATE_ISO).getTime() - Date.now()) / 86400000);
       const el = document.getElementById('daysLeftText');
@@ -947,7 +956,6 @@
       el.style.display = 'block';
     }
 
-    // Reverent, Authentic EOTC Blessing & Reflection (No AI hype)
     function renderBlessing(user) {
       const isF = user.gender === 'ሴት';
       const firstName = user.fullName.split(' ')[0];
@@ -955,8 +963,8 @@
       const html = `
         <span class="salutation">${sal}</span>
         <p>ለታኅሣሥ ፲፰ ቀን የሕይወት ቀን በሰላም ${isF ? 'ተመዝግበሻል' : 'ተመዝግበሃል'}።</p>
-        <p>ጌታችን መድኃኒታችን ኢየሱስ ክርስቶስ በዕለተ ዓርብ በቀራንዮ መስቀል ላይ ቅዱስ ሥጋውን የቆረሰውና ክቡር ደሙን ያፈሰሰው ለዓለም ሁሉ ቤዛ ይሆን ዘንድ ነው። ይህንኑ ቅዱስ ሥጋና ክቡር ደም ለሥርየተ ኃጢአት፣ ለፈውሰ ሥጋ ወነፍስና ለዘላለም ሕይወት እንድንቀበለው በቤተ ክርስቲያን መሠዊያ ላይ አኑሮልናል።</p>
-        <p>ወደ ቅዱስ ቁርባን መቅረብ የጽድቅ ሽልማት ሳይሆን የደከመች ነፍስ ከመድኃኒቷ ጋር የምትዋሐድበት የድኅነት ምሥጢር ነው። እስከ ዕለቱ ድረስ በንስሐ፣ በጸሎትና በፍርሃተ እግዚአብሔር ${isF ? 'ተዘጋጅተሽ እንድትቀርቢ' : 'ተዘጋጅተህ እንድትቀርብ'} እግዚአብሔር ${isF ? 'ይርዳሽ' : 'ይርዳህ'}።</p>
+        <p>ጌታችን መድኃኒታችን ኢየሱስ ክርስቶስ በዕለተ ዓርብ በቀራንዮ መስቀል ላይ ቅዱስ ሥጋውን የቆረሰውና ክቡር ደሙን ያፈሰሰው ለዓለም ሁሉ ቤዛ ይሆን ዘንድ ነው። ይህንኑ አማናዊ ቅዱስ ሥጋና ክቡር ደም ለሥርየተ ኃጢአት፣ ለፈውሰ ሥጋ ወነፍስና ለዘላለም ሕይወት እንድንቀበለው በቤተ ክርስቲያን መሠዊያ ላይ አኑሮልናል።</p>
+        <p>ወደ ቅዱስ ቊርባን መቅረብ የጽድቅ ሽልማት ሳይሆን የደከመች ነፍስ ከመድኃኒቷ ጋር የምትዋሐድበት የድኅነት ምሥጢር ነው። እስከ ዕለቱ ድረስ በንስሓ፣ በጸሎትና በፍርሃተ እግዚአብሔር ${isF ? 'ተዘጋጅተሽ እንድትቀርቢ' : 'ተዘጋጅተህ እንድትቀርብ'} እግዚአብሔር ${isF ? 'ይርዳሽ' : 'ይርዳህ'}።</p>
       `;
       document.getElementById('blessingText').innerHTML = html;
     }
@@ -1020,7 +1028,7 @@
         showErr('regErr', 'የኢንተርኔት ግንኙነት ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'ተመዝገብና የቅዱስ ቁርባን መመሪያውን ክፈት';
+        btn.textContent = 'ተመዝገብና የቅዱስ ቊርባን መመሪያውን ክፈት';
       }
     });
 
@@ -1046,7 +1054,6 @@
       }
     });
 
-    // Branna Folio Tabs
     function openFolio(key, btnEl) {
       ['pre', 'during', 'post'].forEach(k => {
         document.getElementById('folio-' + k).classList.toggle('hidden', k !== key);
@@ -1055,7 +1062,6 @@
       btnEl.classList.add('active');
     }
 
-    // Personal Checklist
     function loadChecklist() {
       const saved = JSON.parse(localStorage.getItem('tahsas18_prep') || '{}');
       const boxes = document.querySelectorAll('.prep-item input[type="checkbox"]');
@@ -1084,7 +1090,7 @@
     }
 
     // =========================================================================
-    // CANVAS HELPERS FOR TRADITIONAL PRINTED BRANNA DOWNLOADS
+    // CANVAS HELPERS FOR TRADITIONAL BRANNA DOWNLOADS
     // =========================================================================
     function drawManuscriptRule(ctx, x, y, w) {
       ctx.strokeStyle = '#7D1B1B';
@@ -1124,7 +1130,6 @@
       return y + lineHeight;
     }
 
-    // 1. Download Clean Printed Pass Slip
     async function downloadPassPNG() {
       if (!currentUser) return;
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -1136,7 +1141,6 @@
       ctx.fillStyle = '#F5EDE0';
       ctx.fillRect(0, 0, 900, 1040);
 
-      // Double manuscript frame
       ctx.strokeStyle = '#7D1B1B';
       ctx.lineWidth = 4;
       ctx.strokeRect(36, 36, 828, 968);
@@ -1159,7 +1163,6 @@
       ctx.font = '48px "Abyssinica SIL", serif';
       ctx.fillText('የሕይወት ቀን — ታኅሣሥ ፲፰', 450, 260);
 
-      // Pass ID
       ctx.fillStyle = '#FCF9F2';
       ctx.fillRect(120, 312, 660, 165);
       ctx.strokeStyle = '#7D1B1B';
@@ -1174,7 +1177,6 @@
       ctx.font = 'bold 68px "Noto Serif Ethiopic", serif';
       ctx.fillText(currentUser.passId, 450, 444);
 
-      // Table
       const rows = [
         ['ሙሉ ስም', currentUser.fullName],
         ['የትምህርት ደረጃ', currentUser.year],
@@ -1208,27 +1210,26 @@
       triggerDownload(c, `Tahsas18_Meleya_${currentUser.passId}.png`);
     }
 
-    // 2. Download Authentic Branna Manuscript Page
     async function downloadBrannaPNG() {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
       const c = document.getElementById('exportCanvas');
-      c.width = 1080; c.height = 1780;
+      c.width = 1080; c.height = 1860;
       const ctx = c.getContext('2d');
 
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1780);
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1860);
       grad.addColorStop(0, '#F5EBD8');
       grad.addColorStop(0.5, '#EFE0C6');
       grad.addColorStop(1, '#E7D4B2');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1780);
+      ctx.fillRect(0, 0, 1080, 1860);
 
       ctx.strokeStyle = '#7D1B1B';
       ctx.lineWidth = 4;
-      ctx.strokeRect(42, 42, 996, 1696);
+      ctx.strokeRect(42, 42, 996, 1776);
       ctx.strokeStyle = '#5A4B3C';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(56, 56, 968, 1668);
+      ctx.strokeRect(56, 56, 968, 1748);
 
       drawManuscriptRule(ctx, 88, 86, 904);
 
@@ -1239,7 +1240,7 @@
 
       ctx.fillStyle = '#1E1712';
       ctx.font = '50px "Abyssinica SIL", serif';
-      ctx.fillText('ሥርዓተ ቅዱስ ቁርባን', 540, 224);
+      ctx.fillText('በእንተ ቅዱስ ቊርባን', 540, 224);
 
       ctx.fillStyle = '#5A4B3C';
       ctx.font = '24px "Abyssinica SIL", serif';
@@ -1247,26 +1248,26 @@
 
       const blocks = [
         {
-          h: '፩. ቅድመ ቁርባን (ዝግጅት)',
+          h: '፩. ቅድመ ቊርባን (ዝግጅት)',
           lines: [
-            '• ንስሐና ራስን መመርመር፦ በንስሐ አባት ፊት ተናዝዞ፣ የተሰጠውን ቀኖና ፈጽሞና ጸሎተ ፍትሐት ተቀብሎ መቅረብ (፩ኛ ቆሮ. ፲፩፥፳፰)።',
-            '• ዕርቅና ይቅርታ፦ በልብ ውስጥ ቂምና ቅሬታ ሳይዙ ከተቀያየሙት ሰው ጋር በይቅርታ መታረቅ (ማቴ. ፭፥፳፫–፳፬)።',
-            '• የ፲፰ ሰዓት ጾምና ንጽሕና፦ ከዋዜማው ጀምሮ ለ፲፰ ሰዓት ከምግብና ከውኃ መታቀብ (የጤና ችግር ካለ በንስሐ አባት መመሪያ)፤ ቅዳሜ ገላን ታጥቦ ንጹሕ ጨዋ ልብስ ማዘጋጀት፤ እሑድ ጠዋት ውኃ አለመጉመጥመጥ።'
+            '• ንስሓና ዕርቅ፦ በንስሓ አባት ፊት ተናዝዞ ቀኖናን መፈጸምና ጸሎተ ፍትሐት መቀበል (፩ኛ ቆሮ. ፲፩፥፳፰)፤ በልብ ቂም ሳይዙ በይቅርታ መታረቅ (ማቴ. ፭፥፳፫–፳፬)።',
+            '• የ፲፰ ሰዓት ጾም፦ ቅዱስ ሥጋውንና ክቡር ደሙን ለመቀበል በቅድሚያ ፲፰ ሰዓት ከምግብና ከውኃ መጾም ግዴታ ነው (የጤና ችግር ካለ በንስሓ አባት መመሪያ)።',
+            '• ንጽሕናና ጥንቃቄ፦ ቅዳሜ ገላን ታጥቦ ንጹሕ ጨዋ ልብስ ማዘጋጀት፤ ለወንዶች ሕልመ ሌሊት፣ ለሴቶች የወር አበባ ወይም ደም ሲፈስ አይቀረብም፤ እሑድ ጠዋት ውኃ አለመጉመጥመጥ።'
           ]
         },
         {
-          h: '፪. ጊዜ ቁርባን (በሥርዓተ ቅዳሴ)',
+          h: '፪. ጊዜ ቊርባን (በሥርዓተ ቅዳሴ)',
           lines: [
-            '• ቀድሞ መገኘት፦ ቅዳሴው ሳይጀምር ቀድሞ ተገኝቶ ከመጀመሪያው ጸሎት ጀምሮ በተመስጦ መሳተፍ።',
-            '• በፍርሃት መቅረብ፦ ካህኑ «ቅድሳት ለቅዱሳን» ሲል በትሕትና ቀርቦ ቅዱስ ሥጋውንና ክቡር ደሙን በጥንቃቄ ተቀብሎ ማየ ቁርባን (ጠበል) መጠጣት።',
+            '• ቀድሞ መገኘት፦ ቅዳሴው ሳይጀምር ቀድሞ ተገኝቶ ከመጀመሪያው ጸሎት ጀምሮ በተመስጦ ማስቀደስ።',
+            '• በፍርሃት መቅረብ፦ ካህኑ «ቅድሳት ለቅዱሳን» ሲል በትሕትና ቀርቦ ቅዱስ ሥጋውንና ክቡር ደሙን በጥንቃቄ ተቀብሎ ማየ ቊርባን (ጠበል) መጠጣት።',
             '• የቅዳሴው የእምነት ቃል፦ «አመንኩ አመንኩ አመንኩ ወእትአመን እስከ ደኃሪት እስትንፋስ ከመ ዝንቱ ውእቱ ሥጋሁ ወደሙ ለእግዚእነ ወአምላክነ ወመድኃኒነ ኢየሱስ ክርስቶስ።»'
           ]
         },
         {
-          h: '፫. ድኅረ ቁርባን (ጥንቃቄና ቀጣይ ሕይወት)',
+          h: '፫. ድኅረ ቊርባን (ጥንቃቄና ቀጣይ ሕይወት)',
           lines: [
-            '• የዕለቱ ቀኖና (ፍትሐ ነገሥት አንቀጽ ፲፫)፦ ጸሎተ ቡራኬ ሳያልቅ አለመውጣት፤ አፍን ከሐሜትና ከቁጣ መጠበቅ፤ መሬት ላይ ምራቅ አለመትፋት፤ በዕለቱ ገላ አለመታጠብ፣ ጥፍር አለመቁረጥ፣ ደም የሚያፈስ ሥራ አለመሥራትና ረጅም ጉዞ አለማድረግ።',
-            '• በጸጋው መጽናት፦ ሥጋችን የመንፈስ ቅዱስ ቤተ መቅደስ መሆኑን አስቦ (፩ኛ ቆሮ. ፮፥፲፱) በዕለት ጸሎትና በግቢ ጉባኤው ኅብረት መጽናት፤ በድካም ጊዜም ወዲያውኑ በንስሐ መመለስ (ምሳ. ፳፬፥፲፮)።'
+            '• የዕለቱ ቀኖና፦ ጸሎተ ቡራኬ ሳያልቅ አለመውጣት፤ አፍን ከሐሜትና ከቁጣ መጠበቅ፤ መሬት ላይ ምራቅ አለመትፋት፤ በዕለቱ ገላ አለመታጠብ፣ ጥፍር አለመቁረጥ፣ ደም የሚያፈስ ሥራ አለመሥራትና ረጅም ጉዞ አለማድረግ።',
+            '• በጸጋው መጽናት፦ ሥጋችን የመንፈስ ቅዱስ ቤተ መቅደስ መሆኑን አስቦ (፩ኛ ቆሮ. ፮፥፲፱) በዕለት ጸሎትና በግቢ ጉባኤው ኅብረት መጽናት፤ በድካም ጊዜም ወዲያውኑ በንስሓ መመለስ (ምሳ. ፳፬፥፲፮)።'
           ]
         }
       ];
@@ -1291,12 +1292,16 @@
       });
 
       ctx.textAlign = 'center';
+      ctx.fillStyle = '#5A4B3C';
+      ctx.font = '22px "Abyssinica SIL", serif';
+      ctx.fillText('ምንጭ፦ የማኅበረ ቅዱሳን ድረ-ገጽ (eotcmk.org)፤ መጽሐፈ ቅዳሴ፤ ፍትሐ ነገሥት አንቀጽ ፲፫', 540, 1680);
+
       ctx.fillStyle = '#7D1B1B';
       ctx.font = '26px "Abyssinica SIL", serif';
-      ctx.fillText('«ሥጋዬን የሚበላ ደሜንም የሚጠጣ በእኔ ይኖራል እኔም በእርሱ እኖራለሁ» — ዮሐ. ፮፥፶፮', 540, 1644);
+      ctx.fillText('«ሥጋዬን የሚበላ ደሜንም የሚጠጣ በእኔ ይኖራል እኔም በእርሱ እኖራለሁ» — ዮሐ. ፮፥፶፮', 540, 1732);
 
-      drawManuscriptRule(ctx, 88, 1676, 904);
-      triggerDownload(c, 'Tahsas18_Sireate_Qidus_Qurban_Branna.png');
+      drawManuscriptRule(ctx, 88, 1762, 904);
+      triggerDownload(c, 'Tahsas18_BeEnte_Qidus_Qurban_Branna.png');
     }
 
     function triggerDownload(canvas, filename) {
