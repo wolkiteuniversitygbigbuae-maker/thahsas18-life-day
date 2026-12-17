@@ -1037,12 +1037,12 @@
     // =========================================================================
     // 1. CONFIGURATION: የGoogle Apps Script Web App ሊንክህን እዚህ ቀይረህ አስገባ!
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exe';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exec';
     const EVENT_DATE_ISO = '2026-12-27T06:00:00+03:00'; // እሑድ ታኅሣሥ 18 ጠዋት 12:00 ሰዓት
 
     let currentUser = null;
     let latestStats = null;
-    const isDemoMode = (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL');
+    const isDemoMode = (!API_URL || API_URL === 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exec);
 
     if (isDemoMode) {
       document.getElementById('demoBanner').classList.remove('hidden');
