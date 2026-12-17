@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F2544">
+  <title>የሕይወት ቀን (ታኅሣሥ 18) — ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2544;
+      --navy-deep: #09172B;
+      --gold: #C59B27;
+      --gold-bright: #E6C35C;
+      --crimson: #8B1E1E;
+      --crimson-soft: #FBF0EE;
+      --parchment: #F6EBD8;
+      --parchment-deep: #EAD7B7;
+      --ink: #231911;
+      --ink-soft: #4F3E30;
+      --bg: #F2EFE9;
+      --card: #FFFFFF;
+      --border: #E0D6C5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 0 0 48px;
+    }
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 65%, #1A3A63 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(197, 155, 39, 0.45);
+      box-shadow: 0 12px 30px rgba(15, 37, 68, 0.18);
+      margin-bottom: 14px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(230, 195, 92, 0.22);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+    .cross-emblem {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+    .hero .org {
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0 4px;
+      letter-spacing: 0.3px;
+    }
+    .hero .date-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(197, 155, 39, 0.18);
+      border: 1px solid rgba(230, 195, 92, 0.5);
+      color: #FCE9B2;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Countdown strip */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cd-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 7px 4px;
+    }
+    .cd-num {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 10.5px;
+      color: #D0DCEB;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E5DED1;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(15, 37, 68, 0.1);
+    }
+
+    /* Card Container */
+    .panel {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 22px rgba(35, 25, 17, 0.07);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .field { margin-bottom: 15px; }
+    .lbl {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="tel"], input[type="password"], input[type="number"], select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid #D8CFC0;
+      border-radius: 11px;
+      font-size: 15px;
+      background: #FCFBF9;
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .radio-card {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+    .radio-card input { position: absolute; opacity: 0; }
+    .radio-box {
+      display: block;
+      text-align: center;
+      padding: 11px 10px;
+      border: 1.5px solid #D8CFC0;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #FCFBF9;
+      color: var(--ink-soft);
+      transition: all 0.15s;
+    }
+    .radio-card input:checked + .radio-box {
+      border-color: var(--navy);
+      background: #EDF2FA;
+      color: var(--navy);
+      box-shadow: inset 0 0 0 1px var(--navy);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), #1A3A63);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.2);
+      transition: transform 0.12s, opacity 0.2s;
+    }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-outline {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-crimson {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: none;
+      background: var(--crimson);
+      color: #FDF7EC;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .err-box {
+      display: none;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .demo-banner {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    /* =========================================
+       POST-REGISTRATION: SACRED ICON & AFFIRMATION
+       ========================================= */
+    .icon-card {
+      background: linear-gradient(180deg, #102442 0%, #173157 100%);
+      border-radius: 20px;
+      padding: 18px 16px 20px;
+      color: #FBF4E4;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(15, 37, 68, 0.22);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .icon-frame {
+      width: 190px;
+      height: 220px;
+      margin: 0 auto 14px;
+      border-radius: 95px 95px 14px 14px;
+      border: 3px solid var(--gold);
+      padding: 5px;
+      background: linear-gradient(145deg, #2D1810, #121D33);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(230, 195, 92, 0.5);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 89px 89px 9px 9px;
+      display: block;
+    }
+    .icon-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 89px 89px 9px 9px;
+      background: radial-gradient(circle at 50% 40%, #4A2511 0%, #24120B 55%, #0E1B30 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .icon-fallback span {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-size: 11.5px;
+      color: #F3D98B;
+      margin-top: 8px;
+      letter-spacing: 0.4px;
+    }
+    .verse-top {
+      font-family: "Noto Serif Ethiopic", serif;
+      font-size: 13px;
+      color: var(--gold-bright);
+      font-style: italic;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .affirm-body {
+      background: rgba(246, 235, 216, 0.96);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 16px 15px;
+      text-align: left;
+      font-family: "Noto Serif Ethiopic", serif;
+      font-size: 14px;
+      line-height: 1.78;
+      border: 1px solid var(--gold);
+    }
+    .affirm-body .greet {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .affirm-body p { margin-bottom: 10px; }
+    .affirm-body p:last-child { margin-bottom: 0; }
+    .affirm-quote {
+      border-right: none;
+      border-left: 3px solid var(--crimson);
+      padding-left: 10px;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    /* Digital Pass Card */
+    .pass-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 37, 68, 0.12);
+      margin-bottom: 16px;
+    }
+    .pass-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid var(--gold);
+    }
+    .pass-head .t1 { font-size: 11px; color: var(--gold-bright); }
+    .pass-head .t2 { font-family: "Noto Serif Ethiopic", serif; font-size: 15.5px; font-weight: 700; }
+    .pass-badge {
+      background: rgba(197, 155, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: #FCE9B2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pass-inner { padding: 16px; }
+    .pass-id-strip {
+      background: linear-gradient(135deg, #FBF5E6, #F3E5C3);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .pass-id-strip .lbl-s { font-size: 11.5px; color: var(--ink-soft); }
+    .pass-id-strip .code {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 2.5px;
+      line-height: 1.2;
+    }
+    .pass-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .pm-item {
+      background: #F8F6F1;
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+    .pm-item small { display: block; font-size: 10.5px; color: var(--ink-soft); }
+    .pm-item strong { color: var(--navy); font-size: 13.5px; }
+    .dup-pill {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================
+       TRADITIONAL BRANNA (ብራና) MANUSCRIPT SECTION
+       ========================================= */
+    .branna-shell {
+      background:
+        radial-gradient(ellipse at top left, rgba(197, 155, 39, 0.12), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(139, 30, 30, 0.08), transparent 55%),
+        linear-gradient(180deg, #F8EFE0 0%, #F4E6CE 50%, #F1DFC2 100%);
+      border-radius: 18px;
+      border: 2px solid #C8AD7F;
+      box-shadow: 0 12px 30px rgba(74, 49, 20, 0.16), inset 0 0 28px rgba(139, 98, 42, 0.14);
+      padding: 14px 12px 18px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .branna-inner-frame {
+      border: 1.5px double #9E7B42;
+      border-radius: 12px;
+      padding: 14px 13px 16px;
+      background: rgba(251, 244, 230, 0.52);
+    }
+    .hareg-bar {
+      width: 100%;
+      height: 22px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .hareg-bar.bottom { margin-top: 14px; margin-bottom: 0; }
+    .branna-title {
+      text-align: center;
+      font-family: "Noto Serif Ethiopic", serif;
+      margin-bottom: 12px;
+    }
+    .branna-title .kicker {
+      font-size: 11.5px;
+      color: var(--crimson);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .branna-title h2 {
+      font-size: 19px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Branna Manuscript Ribbon Tabs */
+    .branna-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .b-tab {
+      border: 1.5px solid #BFA374;
+      background: rgba(255, 250, 240, 0.72);
+      color: var(--ink-soft);
+      font-family: "Noto Serif Ethiopic", serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .b-tab.active {
+      background: var(--crimson);
+      color: #FDF6E7;
+      border-color: var(--crimson);
+      box-shadow: 0 4px 10px rgba(139, 30, 30, 0.25);
+    }
+
+    /* Branna Text Content */
+    .branna-page {
+      font-family: "Noto Serif Ethiopic", serif;
+      color: var(--ink);
+      font-size: 14.2px;
+      line-height: 1.85;
+    }
+    .branna-page h3 {
+      color: var(--crimson);
+      font-size: 16px;
+      border-bottom: 1px solid rgba(139, 30, 30, 0.25);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+    .rubric {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+    .b-item {
+      margin-bottom: 11px;
+      padding-left: 10px;
+      border-left: 2.5px solid rgba(139, 30, 30, 0.35);
+    }
+    .b-quote {
+      background: rgba(139, 30, 30, 0.06);
+      border: 1px dashed rgba(139, 30, 30, 0.38);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #3D1712;
+    }
+    .b-quote .src {
+      display: block;
+      text-align: right;
+      font-size: 12px;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Interactive Pre-Communion Checklist inside Branna */
+    .chk-box {
+      margin-top: 14px;
+      background: rgba(255, 252, 245, 0.78);
+      border: 1px solid #C8AD7F;
+      border-radius: 11px;
+      padding: 12px;
+    }
+    .chk-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      font-size: 13.2px;
+      cursor: pointer;
+      border-bottom: 1px dotted rgba(158, 123, 66, 0.35);
+    }
+    .chk-row:last-child { border-bottom: none; }
+    .chk-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+    }
+    .chk-row.done span {
+      text-decoration: line-through;
+      color: #7D6A54;
+    }
+
+    .dl-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    /* Footer & Subtle Admin Trigger */
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .footer .admin-link {
+      display: inline-block;
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: #8A7B67;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Admin Estimation Modal / Section */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #F7F4EE;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-card .n { font-size: 21px; font-weight: 800; color: var(--navy); }
+    .stat-card .l { font-size: 11px; color: var(--ink-soft); }
+    .year-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--border);
+    }
+    .est-result {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      border: 1.5px solid var(--gold);
+    }
+    .est-result .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 13.5px;
+    }
+    .est-result .big {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    /* Clean Print / PDF View for the Full Branna Manuscript */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero, .mode-switch, #formView, #adminView, .pass-card, .icon-card, .branna-tabs, .dl-actions, .footer, .demo-banner {
+        display: none !important;
+      }
+      .branna-shell { box-shadow: none; border: 2px solid #9E7B42; }
+      .branna-page { display: block !important; page-break-inside: avoid; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP HERO -->
+    <div class="hero">
+      <svg class="cross-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4V60M10 26H54" stroke="#E6C35C" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M25 10L32 4L39 10M25 54L32 60L39 54M16 19L10 26L16 33M48 19L54 26L48 33" stroke="#E6C35C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="26" r="6" fill="#0F2544" stroke="#E6C35C" stroke-width="2.5"/>
+      </svg>
+      <div class="org">የወልቂጤ ዩኒቨርሲቲ ኦርቶዶክሳዊ ግቢ ጉባኤ</div>
+      <h1>የሕይወት ቀን</h1>
+      <div class="date-pill">እሑድ ታኅሣሥ 18 • ቅዱስ ቁርባንና የፍቅር ማዕድ</div>
+
+      <div class="countdown" id="countdownBar">
+        <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">ቀናት</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">ሰዓታት</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">ደቂቃዎች</div></div>
+      </div>
+    </div>
+
+    <div id="demoBanner" class="demo-banner hidden">
+      ማስታወሻ፦ የGoogle Apps Script ሊንክ (API_URL) ገና ስላልገባ በሙከራ ሞድ (Preview Mode) እየሠራ ነው።
+    </div>
+
+    <!-- =====================================
+         VIEW 1: REGISTRATION & RETURN LOOKUP
+         ===================================== -->
+    <div id="formView">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="btnModeNew" onclick="switchMode('new')">አዲስ ምዝገባ</button>
+        <button type="button" class="mode-btn" id="btnModeReturn" onclick="switchMode('return')">ቀድሜ ተመዝግቤያለሁ</button>
+      </div>
+
+      <!-- New Registration Form -->
+      <div class="panel" id="newRegPanel">
+        <div id="regErr" class="err-box"></div>
+        <form id="regForm">
+          <div class="field">
+            <label class="lbl" for="fullName">ሙሉ ስም (ከአባት ስም ጋር)</label>
+            <input type="text" id="fullName" placeholder="ምሳሌ፦ ዳግም ሲሳይ" required>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="phone">ስልክ ቁጥር</label>
+            <input type="tel" id="phone" placeholder="09xxxxxxxx" required>
+          </div>
+
+          <div class="field">
+            <label class="lbl">ጾታ</label>
+            <div class="pill-row">
+              <label class="radio-card">
+                <input type="radio" name="gender" value="ወንድ" required>
+                <span class="radio-box">ወንድ</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="gender" value="ሴት">
+                <span class="radio-box">ሴት</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="year">የትምህርት ደረጃ</label>
+            <select id="year" required>
+              <option value="" disabled selected>የትምህርት ደረጃ ይምረጡ...</option>
+              <option value="ሬሜዲያል">ሬሜዲያል (Remedial)</option>
+              <option value="1ኛ ዓመት">1ኛ ዓመት (Freshman)</option>
+              <option value="2ኛ ዓመት">2ኛ ዓመት</option>
+              <option value="3ኛ ዓመት">3ኛ ዓመት</option>
+              <option value="4ኛ ዓመት">4ኛ ዓመት</option>
+              <option value="5ኛ+ ዓመት">5ኛ ዓመት እና ከዚያ በላይ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl">በግቢ ጉባኤው «የሕይወት ቀን» ላይ</label>
+            <div class="pill-row">
+              <label class="radio-card">
+                <input type="radio" name="firstTimer" value="Yes" required>
+                <span class="radio-box">ለመጀመሪያ ጊዜ</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="firstTimer" value="No">
+                <span class="radio-box">ከዚህ በፊት ቆርቤያለሁ</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">ተመዝገብና የብራና መመሪያዬን ክፈት</button>
+        </form>
+      </div>
+
+      <!-- Returning Student Lookup -->
+      <div class="panel hidden" id="returnPanel">
+        <div id="lookupErr" class="err-box"></div>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:12px;">
+          ቀድመው የተመዘገቡበትን ስልክ ቁጥር በማስገባት መለያ ካርድዎንና የብራና የቅዱስ ቁርባን መመሪያዎን በማንኛውም ጊዜ መክፈት ይችላሉ።
+        </p>
+        <form id="lookupForm">
+          <div class="field">
+            <label class="lbl" for="lookupPhone">የተመዘገቡበት ስልክ ቁጥር</label>
+            <input type="tel" id="lookupPhone" placeholder="09xxxxxxxx" required>
+          </div>
+          <button type="submit" id="lookupBtn" class="btn-primary">ካርዴንና መመሪያዬን ክፈት</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================
+         VIEW 2: POST-REGISTRATION SPIRITUAL PORTAL
+         ===================================== -->
+    <div id="portalView" class="hidden">
+
+      <!-- 1. Sacred Icon & Christ's Redemption Affirmation -->
+      <div class="icon-card">
+        <div class="icon-frame">
+          <!-- ትክክለኛ የኢትዮጵያ ኦርቶዶክስ ሥዕለ አድኅኖ (icon.jpg) በGitHub repo ውስጥ ሲጫን እዚህ ይታያል -->
+          <img id="sacredIconImg" src="icon.jpg" alt="ሥዕለ አድኅኖ — የክርስቶስ ቤዛነት"
+               onerror="this.style.display='none'; document.getElementById('iconFallback').style.display='flex';">
+          <div id="iconFallback" class="icon-fallback" style="display:none;">
+            <svg width="88" height="106" viewBox="0 0 88 106" fill="none">
+              <circle cx="44" cy="40" r="28" stroke="#E6C35C" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+              <path d="M44 10V96M14 40H74" stroke="#E6C35C" stroke-width="5" stroke-linecap="round"/>
+              <path d="M36 18L44 10L52 18M36 88L44 96L52 88M22 32L14 40L22 48M66 32L74 40L66 48" stroke="#E6C35C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="44" cy="40" r="8" fill="#8B1E1E" stroke="#E6C35C" stroke-width="2.5"/>
+            </svg>
+            <span>ኢየሱስ ክርስቶስ ቤዛ ዓለም</span>
+          </div>
+        </div>
+
+        <div class="verse-top">
+          «ነውርና እድፍ እንደ ሌለው እንደ በግ ደም በክቡር የክርስቶስ ደም ተዋጅታችኋል።» — 1ኛ ጴጥ. 1÷19
+        </div>
+
+        <div class="affirm-body" id="affirmText"></div>
+      </div>
+
+      <!-- 2. Digital Pass Card + PNG Download -->
+      <div class="pass-card">
+        <div class="pass-head">
+          <div>
+            <div class="t1">የወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ</div>
+            <div class="t2">የሕይወት ቀን መለያ ካርድ</div>
+          </div>
+          <span class="pass-badge">ታኅሣሥ 18</span>
+        </div>
+        <div class="pass-inner">
+          <div id="dupPill" class="dup-pill hidden">ቀድመው ተመዝግበዋል — የመጀመሪያ መለያ ካርድዎ ተከፍቷል</div>
+          <div class="pass-id-strip">
+            <div class="lbl-s">የዕለቱ መለያ ቁጥር (Pass ID)</div>
+            <div class="code" id="pId">LD18-000</div>
+          </div>
+          <div class="pass-meta">
+            <div class="pm-item"><small>ሙሉ ስም</small><strong id="pName">-</strong></div>
+            <div class="pm-item"><small>የትምህርት ደረጃ</small><strong id="pYear">-</strong></div>
+            <div class="pm-item"><small>ጾታ</small><strong id="pGender">-</strong></div>
+            <div class="pm-item"><small>የዕለቱ ቀን</small><strong>እሑድ ታኅሣሥ 18</strong></div>
+          </div>
+          <button type="button" class="btn-outline" onclick="downloadPassPNG()">
+            📥 መለያ ካርዴን አውርድ (PNG)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Traditional Branna (ብራና) Manuscript Teachings -->
+      <div class="branna-shell">
+        <div class="branna-inner-frame">
+          <!-- Top Ethiopian Hareg Ornament (SVG) -->
+          <svg class="hareg-bar" viewBox="0 0 360 22" preserveAspectRatio="none">
+            <rect x="0" y="2" width="360" height="2" fill="#8B1E1E"/>
+            <rect x="0" y="18" width="360" height="2" fill="#8B1E1E"/>
+            <pattern id="haregPat" width="24" height="12" patternUnits="userSpaceOnUse" y="5">
+              <path d="M0 6 L6 1 L12 6 L18 11 L24 6" fill="none" stroke="#B58922" stroke-width="1.8"/>
+              <path d="M0 6 L6 11 L12 6 L18 1 L24 6" fill="none" stroke="#8B1E1E" stroke-width="1.3"/>
+              <circle cx="12" cy="6" r="1.7" fill="#231911"/>
+            </pattern>
+            <rect x="0" y="5" width="360" height="12" fill="url(#haregPat)"/>
+          </svg>
+
+          <div class="branna-title">
+            <div class="kicker">በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ</div>
+            <h2>የቅዱስ ቁርባን መመሪያ (ብራና)</h2>
+          </div>
+
+          <div class="branna-tabs">
+            <button type="button" class="b-tab active" onclick="openBrannaTab('pre', this)">፩. ቅድመ ቁርባን</button>
+            <button type="button" class="b-tab" onclick="openBrannaTab('during', this)">፪. ጊዜ ቁርባን</button>
+            <button type="button" class="b-tab" onclick="openBrannaTab('post', this)">፫. ድኅረ ቁርባን</button>
+          </div>
+
+          <!-- TAB 1: PRE-COMMUNION -->
+          <div id="tab-pre" class="branna-page">
+            <h3>፩. ቅድመ ቁርባን — የነፍስና የሥጋ ዝግጅት</h3>
+            <p style="margin-bottom:10px;">
+              ቅዱስ ቁርባን <span class="rubric">ዕፀ ሕይወት</span>—የሰማይና የምድር ንጉሥ የሚስተናገድበት ታላቅ ምሥጢር ነው። ወደዚህ ቅዱስ ማዕድ ከመቅረብ በፊት የሚከተሉትን ሥርዓቶች በጥንቃቄ መፈጸም ይገባል፦
+            </p>
+            <div class="b-item">
+              <span class="rubric">ንስሐና የአባት ፈቃድ፦</span> ከንስሐ አባት ጋር ተገናኝቶ ኃጢአትን በግልጽ መናዘዝ፣ የተሰጠውን ቀኖና መፈጸምና የቅዱስ ቁርባን ቡራኬ መቀበል።
+            </div>
+            <div class="b-item">
+              <span class="rubric">ዕርቅና ይቅርታ፦</span> ጌታችን <span class="rubric">«አስቀድመህ ሂድና ከወንድምህ ጋር ታረቅ»</span> (ማቴ. 5÷24) እንዳለው፣ በልብ ውስጥ ያለ ቂምንና ቅሬታን በይቅርታ አጥርቶ መቅረብ።
+            </div>
+            <div class="b-item">
+              <span class="rubric">የ18 ሰዓት ጾም፦</span> በቤተ ክርስቲያናችን ሥርዓት መሠረት ከዋዜማው ጀምሮ እስከ ቁርባን ሰዓት ድረስ ከምግብና ከውኃ በመታቀብ የ18 ሰዓት ጾም መጠበቅ <small>(ልዩ የጤና ችግር ካለ በንስሐ አባት ፈቃድና መመሪያ ብቻ መፈጸም)</small>።
+            </div>
+            <div class="b-item">
+              <span class="rubric">የሥጋ ንጽሕናና ጸጥታ፦</span> ቅዳሜ ገላን ታጥቦ ንጹሕና ጨዋ ልብስ ማዘጋጀት፤ ምሽቱን ከስልክ ዝውውርና ጫጫታ ርቆ በጸሎት ማደር። እሑድ ጠዋት ጥርስ ሲጸዳ ውኃ ወደ ጉሮሮ እንዳይገባ ከፍተኛ ጥንቃቄ ማድረግ።
+            </div>
+
+            <!-- Personal Preparation Checklist -->
+            <div class="chk-box">
+              <div class="chk-title">
+                <span>የግል የቅድመ ቁርባን ዝግጅት Checklist</span>
+                <span id="chkProgress" style="font-size:12px;">0/5</span>
+              </div>
+              <label class="chk-row"><input type="checkbox" data-k="c1"><span>ከንስሐ አባቴ ጋር ተገናኝቼ ቀኖናዬን ፈጽሜያለሁ</span></label>
+              <label class="chk-row"><input type="checkbox" data-k="c2"><span>በልቤ ቅሬታ የያዝኩበትን ሰው ይቅር ብዬ ታርቄያለሁ</span></label>
+              <label class="chk-row"><input type="checkbox" data-k="c3"><span>ቅዳሜ ገላዬን ታጥቤ ንጹሕና ጨዋ ልብሴን አዘጋጅቻለሁ</span></label>
+              <label class="chk-row"><input type="checkbox" data-k="c4"><span>የዋዜማውን የ18 ሰዓት ጾም በሥርዓቱ ጀምሬያለሁ</span></label>
+              <label class="chk-row"><input type="checkbox" data-k="c5"><span>ቅዳሜ ምሽት ስልኬን አርቄ በጸሎትና በጸጥታ ተዘጋጅቻለሁ</span></label>
+            </div>
+          </div>
+
+          <!-- TAB 2: DURING COMMUNION -->
+          <div id="tab-during" class="branna-page hidden">
+            <h3>፪. ጊዜ ቁርባን — በሥርዓተ ቅዳሴ ሰዓት</h3>
+            <div class="b-quote">
+              «ወደዚህ ቅዱስ ማዕድ ስትቀርብ ከምድር ወደ ሰማይ እንደተነጠቅክ አስብ፤ በዙሪያህ የቆሙት መላእክት ናቸውና።»
+              <span class="src">— ቅዱስ ዮሐንስ አፈወርቅ</span>
+            </div>
+            <div class="b-item">
+              <span class="rubric">ቀድሞ መገኘት፦</span> ቅዳሴው ሳይጀምር ቀድሞ ቤተ ክርስቲያን መገኘትና ከመጀመሪያው ጸሎትና ንባብ ጀምሮ በተመስጦ መሳተፍ።
+            </div>
+            <div class="b-item">
+              <span class="rubric">በፍርሃትና በትሕትና መቅረብ፦</span> ካህኑ <span class="rubric">«ቅድሳት ለቅዱሳን»</span> ሲል ዓይንን ዝቅ አድርጎ፣ እጆችን በትሕትና አጣምሮ ያለ መጋፋት መቅረብ።
+            </div>
+            <div class="b-item">
+              <span class="rubric">በጥንቃቄ መቀበል፦</span> ቅዱስ ሥጋውንና ክቡር ደሙን በተቀበሉ ጊዜ በአፍ ውስጥ ምንም ቅንጣት እንዳይቀር በጥንቃቄ ተመግቦ የተሰጠውን ጠበል (ማየ ቁርባን) መጠጣት።
+            </div>
+            <div class="b-quote">
+              <span class="rubric">አጭር ጸሎተ ቅድመ ቁርባን፦</span><br>
+              «አቤቱ ጌታዬ ኢየሱስ ክርስቶስ ሆይ፤ በደለኛና ደካማ ሆኜ ሳለሁ ከቤቴ ጣራ በታች ትገባ ዘንድ የሚገባኝ አይደለሁም። ነገር ግን ለኃጢአተኞች መድኃኒት ልትሆን የመጣህ መሐሪ ነህና፣ ቅዱስ ሥጋህንና ክቡር ደምህን ለፍርድ ሳይሆን ለሥርየተ ኃጢአት፣ ለፈውሰ ሥጋ ወነፍስና ለዘላለም ሕይወት እንዲሆነኝ በቸርነትህ ስጠኝ። አሜን።»
+            </div>
+          </div>
+
+          <!-- TAB 3: POST-COMMUNION -->
+          <div id="tab-post" class="branna-page hidden">
+            <h3>፫. ድኅረ ቁርባን — የዕለቱ ጥንቃቄና ቀጣይ ሕይወት</h3>
+            <p style="margin-bottom:10px;">
+              ቅዱስ ሥጋውንና ክቡር ደሙን ከተቀበልንበት ቅጽበት ጀምሮ ሥጋችን <span class="rubric">ሕያው የክርስቶስ መቅደስ</span> (1ኛ ቆሮ. 6÷19) ሆኗል።
+            </p>
+            <div class="b-item">
+              <span class="rubric">የዕለቱ ሥርዓታዊ ጥንቃቄዎች፦</span> በቆረቡበት ቀን አፍን ከከንቱ ንግግር፣ ከሐሜትና ከቁጣ መጠበቅ፤ በዘፈቀደ መሬት ላይ ምራቅ አለመትፋት፤ በዕለቱ ገላ አለመታጠብ፣ ጥፍር አለመቁረጥና ሰውነትን ሊያደማ የሚችል ሥራ አለመሥራት።
+            </div>
+            <div class="b-item">
+              <span class="rubric">ጸሎተ አኰቴት (ምስጋና)፦</span> ከቅዳሴ በኋላ ቸኩሎ ከመውጣት ይልቅ ለተቀበሉት የሕይወት ስጦታ በጸጥታ ምስጋና ማቅረብና በፍቅር ማዕዱ በጨዋነት መካፈል።
+            </div>
+            <div class="b-item">
+              <span class="rubric">ከታኅሣሥ 19 ጀምሮ (ዘላቂ ሕይወት)፦</span> ጸጋውን በዕለት ጸሎት፣ በንባብና በግቢ ጉባኤ ኅብረት መጠበቅ። በሰብአዊ ድካም ፈተና ቢያጋጥም እንኳ በተስፋ መቁረጥ ሳይሸሹ፣ <span class="rubric">«ጻድቅ ሰባት ጊዜ ይወድቃል ይነሣልም»</span> (ምሳ. 24÷16) እንደተባለው ወዲያውኑ ወደ ንስሐ አባት ተመልሶ መነሣት።
+            </div>
+          </div>
+
+          <!-- Download Branna Buttons -->
+          <div class="dl-actions">
+            <button type="button" class="btn-crimson" onclick="downloadBrannaPNG()">
+              📜 የብራና መመሪያውን አውርድ (PNG ምስል)
+            </button>
+            <button type="button" class="btn-outline" onclick="window.print()">
+              🖨️ ሙሉውን የብራና ጽሑፍ በPDF አስቀምጥ
+            </button>
+          </div>
+
+          <!-- Bottom Hareg Ornament -->
+          <svg class="hareg-bar bottom" viewBox="0 0 360 22" preserveAspectRatio="none">
+            <rect x="0" y="2" width="360" height="2" fill="#8B1E1E"/>
+            <rect x="0" y="18" width="360" height="2" fill="#8B1E1E"/>
+            <rect x="0" y="5" width="360" height="12" fill="url(#haregPat)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:10px;">
+        <button type="button" class="btn-outline" style="width:auto; padding:8px 16px; font-size:12.5px;" onclick="resetLocalSession()">
+          ሌላ ተማሪ መዝግብ / ውጣ
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================
+         VIEW 3: ADMIN ESTIMATION DASHBOARD
+         ===================================== -->
+    <div id="adminView" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="color:var(--navy); font-size:16px;">የአመራር Estimation ዳሽቦርድ</strong>
+        <button type="button" onclick="closeAdmin()" style="border:none; background:#EEE; padding:5px 10px; border-radius:8px; cursor:pointer; font-weight:700;">ዝጋ</button>
+      </div>
+
+      <div id="adminLogin">
+        <div id="adminErr" class="err-box"></div>
+        <div class="field">
+          <label class="lbl" for="adminPin">የአመራር PIN ያስገቡ</label>
+          <input type="password" id="adminPin" placeholder="••••" inputmode="numeric">
+        </div>
+        <button type="button" class="btn-primary" id="adminLoginBtn" onclick="loadAdminStats()">ዳሽቦርዱን ክፈት</button>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="n" id="stTotal">0</div><div class="l">ጠቅላላ</div></div>
+          <div class="stat-card"><div class="n" id="stMale">0</div><div class="l">ወንድ</div></div>
+          <div class="stat-card"><div class="n" id="stFemale">0</div><div class="l">ሴት</div></div>
+        </div>
+        <div class="stat-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="stat-card"><div class="n" id="stFirst">0</div><div class="l">ለመጀመሪያ ጊዜ</div></div>
+          <div class="stat-card"><div class="n" id="stRet">0</div><div class="l">ከዚህ በፊት የቆረቡ</div></div>
+        </div>
+
+        <div style="margin:12px 0; padding:10px 12px; background:#FAF8F4; border-radius:11px; border:1px solid var(--border);">
+          <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;">በትምህርት ደረጃ (ሬሜዲያልን ጨምሮ)</div>
+          <div id="yearBreakdown"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:8px;">የምግብና የበጀት ማስያ (Live Simulator)</div>
+          <div class="pill-row">
+            <div class="field">
+              <label class="lbl" style="font-size:12px;">የመገኘት %</label>
+              <input type="number" id="simAtt" value="90" min="50" max="100" oninput="recalcBudget()">
+            </div>
+            <div class="field">
+              <label class="lbl" style="font-size:12px;">መጠባበቂያ (Buffer %)</label>
+              <input type="number" id="simBuf" value="10" min="0" max="30" oninput="recalcBudget()">
+            </div>
+          </div>
+          <div class="pill-row">
+            <div class="field">
+              <label class="lbl" style="font-size:12px;">የ1 ሰው ምግብ (ብር)</label>
+              <input type="number" id="simUnit" value="150" min="0" oninput="recalcBudget()">
+            </div>
+            <div class="field">
+              <label class="lbl" style="font-size:12px;">ቋሚ ወጪ (ብር)</label>
+              <input type="number" id="simFixed" value="2000" min="0" oninput="recalcBudget()">
+            </div>
+          </div>
+          <div class="est-result">
+            <div class="row"><span>የሚዘጋጅ የምግብ ብዛት (Catering)</span><span class="big" id="resPlates">0 ሰው</span></div>
+            <div class="row"><span>ጠቅላላ የተገመተ በጀት</span><span class="big" id="resBudget">0 ብር</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      የአባላት እንክብካቤ፣ ምክክርና አቅም ማጎልበቻ ክፍል • ወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ<br>
+      <button type="button" class="admin-link" onclick="openAdmin()">የአመራር Estimation ዳሽቦርድ</button>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Generating High-Res Downloadable PNGs -->
+  <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION: የGoogle Apps Script Web App ሊንክህን እዚህ ቀይረህ አስገባ!
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwzJy9CM1-mhTnQA-If4_kSJITH4gI0RvdfoXzjgyUQ2oEJzPVXdXWs0LdFwp76h7Q/exe';
+    const EVENT_DATE_ISO = '2026-12-27T06:00:00+03:00'; // እሑድ ታኅሣሥ 18 ጠዋት 12:00 ሰዓት
+
+    let currentUser = null;
+    let latestStats = null;
+    const isDemoMode = (!API_URL || API_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL');
+
+    if (isDemoMode) {
+      document.getElementById('demoBanner').classList.remove('hidden');
+    }
+
+    // Countdown Timer
+    function updateCountdown() {
+      const diff = new Date(EVENT_DATE_ISO).getTime() - Date.now();
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '0';
+        document.getElementById('cdHours').textContent = '0';
+        document.getElementById('cdMins').textContent = '0';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cdDays').textContent = d;
+      document.getElementById('cdHours').textContent = h;
+      document.getElementById('cdMins').textContent = m;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+
+    // Mode Switcher (New vs Return)
+    function switchMode(mode) {
+      document.getElementById('btnModeNew').classList.toggle('active', mode === 'new');
+      document.getElementById('btnModeReturn').classList.toggle('active', mode === 'return');
+      document.getElementById('newRegPanel').classList.toggle('hidden', mode !== 'new');
+      document.getElementById('returnPanel').classList.toggle('hidden', mode !== 'return');
+    }
+
+    function showErr(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // Build Gender-Aware Orthodox Redemption Affirmation
+    function renderAffirmation(user) {
+      const isF = user.gender === 'ሴት';
+      const firstName = user.fullName.split(' ')[0];
+      const greet = isF ? `ውድ እኅታችን ${firstName}፤` : `ውድ ወንድማችን ${firstName}፤`;
+      const html = `
+        <span class="greet">${greet}</span>
+        <p>ዛሬ ለታኅሣሥ 18ቱ የሕይወት ቀን ${isF ? 'የወሰንሽው' : 'የወሰንከው'} ውሳኔ ከውሳኔዎች ሁሉ የበለጠ <strong>የሕይወት ምርጫ</strong> ነው።</p>
+        <p>በቀራንዮ አደባባይ ጌታችን ኢየሱስ ክርስቶስ የእሾህ አክሊል የደፋው፣ ቅዱስ ሥጋውን የቆረሰውና ክቡር ደሙን ያፈሰሰው ለታሪክ ሳይሆን <strong>${isF ? 'ለአንቺ' : 'ለአንተ'} ቤዛ እንዲሆን</strong> ነው። <em>«እኛ ገና ኃጢአተኞች ሳለን ክርስቶስ ስለ እኛ ሞቷል»</em> (ሮሜ 5÷8)። ያ በመስቀል ላይ የተከፈለው የፍቅር ዋጋ ዛሬም በቤተ ክርስቲያን መሠዊያ ላይ <strong>ዕፀ ሕይወት</strong> ሆኖ «ብሉ፣ ጠጡ፣ በእኔም ኑሩ» እያለ ${isF ? 'ይጠራሻል' : 'ይጠራሃል'}።</p>
+        <p>ወደዚህ ቅዱስ ማዕድ ${isF ? 'የምትቀርቢው' : 'የምትቀርበው'} ፍጹም ${isF ? 'ጻድቅ ስለሆንሽ' : 'ጻድቅ ስለሆንክ'} ሳይሆን፣ <strong>የነፍስ${isF ? 'ሽን' : 'ህን'} ሕመም የሚፈውስ መድኃኒተ ዓለም እንደሚያስፈልግ${isF ? 'ሽ' : 'ህ'}</strong> ስላመን${isF ? 'ሽ' : 'ክ'} ነው። በግቢ ሕይወት ጫና መካከል የእግዚአብሔርን ጥሪ ሰምተ${isF ? 'ሽ' : 'ህ'} መነሣት${isF ? 'ሽ' : 'ህ'} ትክክለኛና የተባረከ ውሳኔ ነው—<strong>${isF ? 'አትፍሪ፣ አትወላውዪ፣ በዝግጅትሽ ጽኚ!' : 'አትፍራ፣ አትወላውል፣ በዝግጅትህ ጽና!'}</strong></p>
+        <div class="affirm-quote">«ሥጋዬን የሚበላ ደሜንም የሚጠጣ በእኔ ይኖራል እኔም በእርሱ እኖራለሁ።» — ዮሐ. 6÷56</div>
+      `;
+      document.getElementById('affirmText').innerHTML = html;
+    }
+
+    function openPortal(user) {
+      currentUser = user;
+      localStorage.setItem('tahsas18_user', JSON.stringify(user));
+
+      document.getElementById('pId').textContent = user.passId;
+      document.getElementById('pName').textContent = user.fullName;
+      document.getElementById('pYear').textContent = user.year;
+      document.getElementById('pGender').textContent = user.gender;
+      document.getElementById('dupPill').classList.toggle('hidden', !user.duplicate);
+
+      renderAffirmation(user);
+      loadChecklist();
+
+      document.getElementById('formView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Registration Submit
+    document.getElementById('regForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      document.getElementById('regErr').style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+
+      const genderEl = document.querySelector('input[name="gender"]:checked');
+      const firstEl = document.querySelector('input[name="firstTimer"]:checked');
+      if (!genderEl || !firstEl) return showErr('regErr', 'እባክዎ ሁሉንም ምርጫዎች ይሙሉ።');
+
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        gender: genderEl.value,
+        year: document.getElementById('year').value,
+        firstTimer: firstEl.value
+      };
+
+      if (payload.fullName.length < 4) return showErr('regErr', 'እባክዎ ሙሉ ስምዎን (ከአባት ስም ጋር) ያስገቡ።');
+
+      btn.disabled = true;
+      btn.textContent = 'እየተመዘገበ ነው...';
+
+      if (isDemoMode) {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'ተመዝገብና የብራና መመሪያዬን ክፈት';
+          openPortal({ ...payload, passId: 'LD18-018', duplicate: false });
+        }, 450);
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showErr('regErr', data.message || 'ስህተት ተፈጥሯል።');
+        } else {
+          openPortal(data);
+        }
+      } catch (err) {
+        showErr('regErr', 'የኢንተርኔት ግንኙነት ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ተመዝገብና የብራና መመሪያዬን ክፈት';
+      }
+    });
+
+    // Returning Lookup Submit
+    document.getElementById('lookupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      document.getElementById('lookupErr').style.display = 'none';
+      const btn = document.getElementById('lookupBtn');
+      const phone = document.getElementById('lookupPhone').value.trim();
+
+      if (isDemoMode) {
+        return showErr('lookupErr', 'በሙከራ ሞድ ላይ ስለሆነ መጀመሪያ በ«አዲስ ምዝገባ» ይሞክሩ።');
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'እየተፈለገ ነው...';
+      try {
+        const res = await fetch(`${API_URL}?action=lookup&phone=${encodeURIComponent(phone)}`);
+        const data = await res.json();
+        if (!data.ok) showErr('lookupErr', data.message || 'አልተገኘም።');
+        else openPortal({ ...data, duplicate: false });
+      } catch (err) {
+        showErr('lookupErr', 'የኢንተርኔት ግንኙነት ችግር ተፈጥሯል።');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ካርዴንና መመሪያዬን ክፈት';
+      }
+    });
+
+    // Branna Tabs
+    function openBrannaTab(key, btnEl) {
+      ['pre', 'during', 'post'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('hidden', k !== key);
+      });
+      document.querySelectorAll('.b-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    // Personal Checklist Persistence
+    function loadChecklist() {
+      const saved = JSON.parse(localStorage.getItem('tahsas18_chk') || '{}');
+      const boxes = document.querySelectorAll('.chk-row input[type="checkbox"]');
+      let done = 0;
+      boxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.k];
+        cb.closest('.chk-row').classList.toggle('done', cb.checked);
+        if (cb.checked) done++;
+        cb.onchange = () => {
+          saved[cb.dataset.k] = cb.checked;
+          localStorage.setItem('tahsas18_chk', JSON.stringify(saved));
+          cb.closest('.chk-row').classList.toggle('done', cb.checked);
+          const cnt = Array.from(boxes).filter(b => b.checked).length;
+          document.getElementById('chkProgress').textContent = `${cnt}/${boxes.length}`;
+        };
+      });
+      document.getElementById('chkProgress').textContent = `${done}/${boxes.length}`;
+    }
+
+    function resetLocalSession() {
+      localStorage.removeItem('tahsas18_user');
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('formView').classList.remove('hidden');
+      document.getElementById('regForm').reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CANVAS PNG DOWNLOAD 1: DIGITAL PASS CARD (LD18-XXX)
+    // =========================================================================
+    function downloadPassPNG() {
+      if (!currentUser) return;
+      const c = document.getElementById('exportCanvas');
+      c.width = 900; c.height = 1120;
+      const ctx = c.getContext('2d');
+
+      // Parchment Base
+      ctx.fillStyle = '#F6EBD8';
+      ctx.fillRect(0, 0, 900, 1120);
+
+      // Navy Top Header
+      ctx.fillStyle = '#0F2544';
+      ctx.fillRect(0, 0, 900, 290);
+      ctx.fillStyle = '#C59B27';
+      ctx.fillRect(0, 286, 900, 10);
+
+      // Outer Gold Frame
+      ctx.strokeStyle = '#C59B27';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(24, 24, 852, 1072);
+
+      // Cross Symbol
+      ctx.strokeStyle = '#E6C35C';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(450, 56); ctx.lineTo(450, 128);
+      ctx.moveTo(416, 86); ctx.lineTo(484, 86);
+      ctx.stroke();
+
+      // Header Text
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E6C35C';
+      ctx.font = 'bold 26px "Noto Serif Ethiopic", serif';
+      ctx.fillText('የወልቂጤ ዩኒቨርሲቲ ኦርቶዶክሳዊ ግቢ ጉባኤ', 450, 174);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 48px "Noto Serif Ethiopic", serif';
+      ctx.fillText('የሕይወት ቀን — ታኅሣሥ 18', 450, 240);
+
+      // Pass ID Box
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fillRect(90, 345, 720, 200);
+      ctx.strokeStyle = '#C59B27';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(90, 345, 720, 200);
+
+      ctx.fillStyle = '#5A4835';
+      ctx.font = '600 26px sans-serif';
+      ctx.fillText('የዕለቱ መለያ ቁጥር (Pass ID)', 450, 405);
+
+      ctx.fillStyle = '#0F2544';
+      ctx.font = 'bold 84px sans-serif';
+      ctx.fillText(currentUser.passId, 450, 505);
+
+      // Details Table
+      const items = [
+        ['ሙሉ ስም', currentUser.fullName],
+        ['የትምህርት ደረጃ', currentUser.year],
+        ['ጾታ', currentUser.gender],
+        ['ቀን', 'እሑድ ታኅሣሥ 18 ቀን 2019 ዓ.ም']
+      ];
+      let y = 625;
+      items.forEach(([k, v]) => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#6B5842';
+        ctx.font = '600 28px "Noto Serif Ethiopic", sans-serif';
+        ctx.fillText(k, 100, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0F2544';
+        ctx.font = 'bold 31px "Noto Serif Ethiopic", sans-serif';
+        ctx.fillText(v, 800, y);
+
+        ctx.strokeStyle = '#DAC8AA';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(100, y + 24); ctx.lineTo(800, y + 24); ctx.stroke();
+        y += 84;
+      });
+
+      // Bottom Scripture Verse
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8B1E1E';
+      ctx.font = 'bold 26px "Noto Serif Ethiopic", serif';
+      ctx.fillText('«ሥጋዬን የሚበላ ደሜንም የሚጠጣ የዘላለም ሕይወት አለው»', 450, 995);
+      ctx.fillStyle = '#4F3E30';
+      ctx.font = '600 22px "Noto Serif Ethiopic", serif';
+      ctx.fillText('(ዮሐ. 6÷54) • የአባላት እንክብካቤ፣ ምክክርና አቅም ማጎልበቻ ክፍል', 450, 1042);
+
+      triggerDownload(c, `Tahsas18_Pass_${currentUser.passId}.png`);
+    }
+
+    // =========================================================================
+    // CANVAS PNG DOWNLOAD 2: TRADITIONAL BRANNA (ብራና) COMMUNION GUIDE POSTER
+    // =========================================================================
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[i] + ' ';
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+      return y + lineHeight;
+    }
+
+    function drawHaregBand(ctx, x, y, w) {
+      ctx.fillStyle = '#8B1E1E';
+      ctx.fillRect(x, y, w, 4);
+      ctx.fillRect(x, y + 24, w, 4);
+      ctx.strokeStyle = '#B58922';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let cx = x; cx < x + w; cx += 28) {
+        ctx.moveTo(cx, y + 14);
+        ctx.lineTo(cx + 14, y + 5);
+        ctx.lineTo(cx + 28, y + 14);
+        ctx.lineTo(cx + 14, y + 23);
+        ctx.closePath();
+      }
+      ctx.stroke();
+    }
+
+    function downloadBrannaPNG() {
+      const c = document.getElementById('exportCanvas');
+      c.width = 1080; c.height = 1720;
+      const ctx = c.getContext('2d');
+
+      // Aged Branna Parchment Background
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1720);
+      grad.addColorStop(0, '#F8EFE0');
+      grad.addColorStop(0.5, '#F3E4C9');
+      grad.addColorStop(1, '#EAD6B3');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1720);
+
+      // Manuscript Double Borders
+      ctx.strokeStyle = '#8B1E1E';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, 1008, 1648);
+      ctx.strokeStyle = '#B58922';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(52, 52, 976, 1616);
+
+      drawHaregBand(ctx, 76, 78, 928);
+
+      // Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8B1E1E';
+      ctx.font = 'bold 26px "Noto Serif Ethiopic", serif';
+      ctx.fillText('በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ', 540, 152);
+
+      ctx.fillStyle = '#231911';
+      ctx.font = 'bold 46px "Noto Serif Ethiopic", serif';
+      ctx.fillText('የቅዱስ ቁርባን መመሪያ (ብራና)', 540, 214);
+
+      ctx.fillStyle = '#5A4632';
+      ctx.font = '600 24px "Noto Serif Ethiopic", serif';
+      ctx.fillText('የወልቂጤ ዩኒቨርሲቲ ኦርቶዶክሳዊ ግቢ ጉባኤ • የሕይወት ቀን (ታኅሣሥ 18)', 540, 258);
+
+      const sections = [
+        {
+          title: '፩. ቅድመ ቁርባን (የነፍስና የሥጋ ዝግጅት)',
+          points: [
+            '• ንስሐና ዕርቅ፦ በንስሐ አባት ፈቃድና ቡራኬ መቅረብ፤ በልብ ያለ ቂምን በይቅርታ አጥርቶ መታረቅ (ማቴ. 5÷24)።',
+            '• የ18 ሰዓት ጾም፦ ከዋዜማው ጀምሮ ከምግብና ከውኃ በመታቀብ መጾም (የጤና ችግር ካለ በንስሐ አባት መመሪያ)።',
+            '• ንጽሕናና ጸጥታ፦ ቅዳሜ ገላን ታጥቦ ንጹሕ ጨዋ ልብስ ማዘጋጀት፤ እሑድ ጠዋት ጥርስ ሲጸዳ ውኃ እንዳይዋጥ መጠንቀቅ።'
+          ]
+        },
+        {
+          title: '፪. ጊዜ ቁርባን (በሥርዓተ ቅዳሴ ሰዓት)',
+          points: [
+            '• ቀድሞ መገኘት፦ ቅዳሴ ሳይጀምር ተገኝቶ ከመጀመሪያው ጸሎትና ንባብ ጀምሮ በተመስጦ መሳተፍ።',
+            '• በፍርሃት መቅረብ፦ ካህኑ «ቅድሳት ለቅዱሳን» ሲል በትሕትና ቀርቦ ቅዱስ ሥጋውንና ክቡር ደሙን መቀበልና ማየ ቁርባን (ጠበል) መጠጣት።',
+            '• ጸሎት፦ «አቤቱ ቅዱስ ሥጋህንና ክቡር ደምህን ለሥርየተ ኃጢአትና ለዘላለም ሕይወት እንዲሆነኝ ስጠኝ።»'
+          ]
+        },
+        {
+          title: '፫. ድኅረ ቁርባን (የዕለቱ ጥንቃቄና ቀጣይ ሕይወት)',
+          points: [
+            '• የዕለቱ ቀኖና፦ አፍን ከከንቱ ንግግርና ቁጣ መጠበቅ፤ ምራቅ አለመትፋት፤ በዕለቱ ገላ አለመታጠብ፣ ጥፍር አለመቁረጥና ደም የሚያፈስ ሥራ አለመሥራት።',
+            '• ዘላቂ ሕይወት፦ ሥጋችን የመንፈስ ቅዱስ ቤተ መቅደስ መሆኑን አስቦ (1ኛ ቆሮ. 6÷19) በዕለት ጸሎትና በግቢ ጉባኤ ኅብረት መጽናት።',
+            '• ብትደናቀፍ፦ በድካም ብትወድቅ በተስፋ መቁረጥ ሳትሸሽ ወዲያውኑ ወደ ንስሐ አባትህ ተመልሰህ ተነሣ (ምሳ. 24÷16)።'
+          ]
+        }
+      ];
+
+      ctx.textAlign = 'left';
+      let y = 325;
+      sections.forEach(sec => {
+        // Section Header Pill
+        ctx.fillStyle = 'rgba(139, 30, 30, 0.1)';
+        ctx.fillRect(82, y - 34, 916, 52);
+        ctx.fillStyle = '#8B1E1E';
+        ctx.fillRect(82, y - 34, 8, 52);
+        ctx.font = 'bold 30px "Noto Serif Ethiopic", serif';
+        ctx.fillText(sec.title, 106, y + 2);
+        y += 56;
+
+        ctx.fillStyle = '#231911';
+        ctx.font = '400 25px "Noto Serif Ethiopic", serif';
+        sec.points.forEach(pt => {
+          y = wrapText(ctx, pt, 96, y, 892, 40) + 12;
+        });
+        y += 26;
+      });
+
+      // Bottom Verse
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8B1E1E';
+      ctx.font = 'bold 26px "Noto Serif Ethiopic", serif';
+      ctx.fillText('«ሥጋዬን የሚበላ ደሜንም የሚጠጣ በእኔ ይኖራል እኔም በእርሱ እኖራለሁ» (ዮሐ. 6÷56)', 540, 1580);
+
+      drawHaregBand(ctx, 76, 1612, 928);
+      triggerDownload(c, 'Tahsas18_Branna_Communion_Guide.png');
+    }
+
+    function triggerDownload(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // =========================================================================
+    // ADMIN ESTIMATION DASHBOARD
+    // =========================================================================
+    function openAdmin() {
+      document.getElementById('formView').classList.add('hidden');
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeAdmin() {
+      document.getElementById('adminView').classList.add('hidden');
+      if (currentUser) document.getElementById('portalView').classList.remove('hidden');
+      else document.getElementById('formView').classList.remove('hidden');
+    }
+
+    async function loadAdminStats() {
+      const pin = document.getElementById('adminPin').value.trim();
+      const btn = document.getElementById('adminLoginBtn');
+      document.getElementById('adminErr').style.display = 'none';
+
+      if (isDemoMode) {
+        latestStats = {
+          total: 142, male: 84, female: 58, firstTimers: 49, returning: 93,
+          years: { 'ሬሜዲያል': 24, '1ኛ ዓመት': 41, '2ኛ ዓመት': 33, '3ኛ ዓመት': 22, '4ኛ ዓመት': 14, '5ኛ+ ዓመት': 8 }
+        };
+        return renderAdminData(latestStats);
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'እየተከፈተ ነው...';
+      try {
+        const res = await fetch(`${API_URL}?action=stats&pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+        if (!data.ok) showErr('adminErr', data.message || 'የተሳሳተ PIN ነው።');
+        else {
+          latestStats = data.stats;
+          renderAdminData(latestStats);
+        }
+      } catch (e) {
+        showErr('adminErr', 'ከዳታቤዝ ጋር መገናኘት አልተቻለም።');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ዳሽቦርዱን ክፈት';
+      }
+    }
+
+    function renderAdminData(s) {
+      document.getElementById('adminLogin').classList.add('hidden');
+      document.getElementById('adminContent').classList.remove('hidden');
+      document.getElementById('stTotal').textContent = s.total;
+      document.getElementById('stMale').textContent = s.male;
+      document.getElementById('stFemale').textContent = s.female;
+      document.getElementById('stFirst').textContent = s.firstTimers;
+      document.getElementById('stRet').textContent = s.returning;
+
+      const yb = document.getElementById('yearBreakdown');
+      yb.innerHTML = Object.entries(s.years).map(([yr, cnt]) =>
+        `<div class="year-bar-row"><span>${yr}</span><strong>${cnt} ተማሪ</strong></div>`
+      ).join('');
+      recalcBudget();
+    }
+
+    function recalcBudget() {
+      if (!latestStats) return;
+      const att = (Number(document.getElementById('simAtt').value) || 0) / 100;
+      const buf = (Number(document.getElementById('simBuf').value) || 0) / 100;
+      const unit = Number(document.getElementById('simUnit').value) || 0;
+      const fixed = Number(document.getElementById('simFixed').value) || 0;
+
+      const plates = Math.round(latestStats.total * att * (1 + buf));
+      const budget = Math.round((plates * unit) + fixed);
+
+      document.getElementById('resPlates').textContent = `${plates} ሰው`;
+      document.getElementById('resBudget').textContent = `${budget.toLocaleString()} ብር`;
+    }
+
+    // Auto-restore student's saved portal when they reopen the link
+    (function initSavedSession() {
+      if (window.location.hash === '#admin') return openAdmin();
+      try {
+        const saved = JSON.parse(localStorage.getItem('tahsas18_user') || 'null');
+        if (saved && saved.passId) openPortal(saved);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
